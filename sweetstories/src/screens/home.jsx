@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import imgB from '../../res/imagens/cb0ed0a67e3467639900c81edd82ce5b41a1fe3b.jpg'
-import CadastroP from './CadastroProdutos.jsx';
 import { View, Text, TextInput, StyleSheet, ScrollView, Image, Pressable } from 'react-native';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import ProdutoCard from '../components/card.jsx';
@@ -51,8 +50,8 @@ function Home({ navigation }) {
                 </View>
                 <View style={styles.headerBotoes}>
                     <Pressable onPress={() => navigation.navigate('CadastroP')} style={styles.iconBotaoTop}><Ionicons name="add-circle" size={24} color="#D9298B" /></Pressable>
-                    <Pressable style={styles.iconBotaoTop}><Ionicons name="notifications-outline" size={24} color="#555" /></Pressable>
-                    <Pressable style={styles.iconBotaoTop}><Ionicons name="cart-outline" size={24} color="#555" /></Pressable>
+                    <Pressable onPress={() => navigation.navigate('Perfil')} style={styles.iconBotaoTop}><Ionicons name="person-outline" size={24} color="#555" /></Pressable>
+                    <Pressable onPress={() => navigation.navigate('Carrinho')} style={styles.iconBotaoTop}><Ionicons name="cart-outline" size={24} color="#555" /></Pressable>
                 </View>
             </View>
 

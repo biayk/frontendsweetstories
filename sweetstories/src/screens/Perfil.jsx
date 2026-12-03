@@ -1,172 +1,96 @@
-import React, { useState } from 'react';
-import imgB from '../../res/imagens/cb0ed0a67e3467639900c81edd82ce5b41a1fe3b.jpg'
-import CadastroP from './CadastroProdutos.jsx';
-import { View, Text, TextInput, StyleSheet, ScrollView, Image, Pressable } from 'react-native';
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import Ionicons from '@react-native-vector-icons/ionicons';
-import ProdutoCard from '../components/card.jsx';
-
-// Importando as Imagens
-import imgMM from '../../res/imagens/M&Ms.jpg';
-import imgMinho from '../../res/imagens/minhocasdoces.jpg';
-import imgChocoS from '../../res/imagens/Chocolates.jpg';
-import imgUsinho from '../../res/imagens/BaladeUrsinho.jpg';
-import imgDocesS from '../../res/imagens/DocesSortidos.jpg';
-import imgPirulito from '../../res/imagens/pirulito.jpg';
 
 function Perfil({ navigation }) {
-    const [busca, setBusca] = useState('');
-    const [categoriaAtivaId, setCategoriaAtivaId] = useState(1);
 
-    const categorias = [
-        { id: 1, nome: 'Todos', icone: '🍬' },
-        { id: 2, nome: 'Chocolates', icone: '🍫' },
-        { id: 3, nome: 'Pirulitos', icone: '🍭' },
-        { id: 4, nome: 'Gomas', icone: '🧸' },
-        { id: 5, nome: 'Balas', icone: '🍬' },
+    // ---------- Dados (troque por dados vindos do seu back-end) ----------
+    const usuario = {
+        nome: 'Beatriz Henrique',
+        email: 'beatrizhenrique@gmail.com',
+        nivel: '⭐ Cliente Sweet Gold 💫',
+        pedidos: 12,
+        pontos: 240,
+        favoritos: 5,
+    };
+
+    const resumo = [
+        { id: 1, icone: '📦', valor: usuario.pedidos, rotulo: 'Pedidos' },
+        { id: 2, icone: '⭐', valor: usuario.pontos, rotulo: 'Pontos' },
+        { id: 3, icone: '❤️', valor: usuario.favoritos, rotulo: 'Favoritos' },
     ];
 
-    const destaques = [
-        { id: 1, tag: 'Mais vendidos', nome: "M&M's coloridos", peso: '250g', preco: '16,90', avaliacao: '5.0', estrelas: 5, imagem: imgMM },
-        { id: 2, tag: 'Novidade', nome: 'Balas sortidas', peso: '500g', preco: '12,50', avaliacao: '5.0', estrelas: 5, imagem: imgMinho },
+    const pedidosRecentes = [
+        { id: 1, codigo: '#WK02945', valor: 18.90 },
+        { id: 2, codigo: '#QW95863', valor: 18.90 },
+        { id: 3, codigo: '#OIT05674', valor: 18.90 },
     ];
 
-    const todosProdutos = [
-        { id: 1, tag: 'Mais vendidos', nome: "M&M's coloridos", peso: '250g', preco: '16,90', avaliacao: '5.0', imagem: imgMM },
-        { id: 2, tag: 'Novidade', nome: 'Balas sortidas', peso: '500g', preco: '12,50', avaliacao: '5.0', imagem: imgMinho },
-        { id: 3, tag: 'Doce', nome: 'Ursinho de goma', peso: '300g', preco: '15,90', avaliacao: '5.0', imagem: imgUsinho },
-        { id: 4, tag: 'Premium', nome: 'Chocolates sortidos', peso: '500g', preco: '32,90', avaliacao: '5.0', imagem: imgChocoS },
-        { id: 5, tag: null, nome: 'Pirulitos', peso: '200g', preco: '8,90', avaliacao: '5.0', imagem: imgPirulito },
-        { id: 6, tag: null, nome: 'Kit presente doce', peso: '800g', preco: '89,90', avaliacao: '5.0', imagem: imgDocesS },
-    ];
+    // ---------- Funções auxiliares ----------
+    function formatarPreco(valor) {
+        return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function sairDaConta() {
+        // Aqui você também pode limpar os dados de login (ex.: AsyncStorage)
+        navigation.navigate('Home');
+    }
 
     return (
         <View style={styles.container}>
             <View style={styles.header}>
-                <View style={styles.localizacaoContainer}>
-                    <Ionicons name="location-sharp" size={16} color="#D9298B" />
-                    <View style={styles.localizacaoTexto}>
-                        <Text style={styles.entregarEm}>Entregar em:</Text>
-                        <Text style={styles.endereco}>Rua Barão do rio branco, 233</Text>
-                    </View>
-                </View>
-                <View style={styles.headerBotoes}>
-                    <Pressable onPress={() => navigation.navigate('CadastroP')} style={styles.iconBotaoTop}><Ionicons name="add-circle" size={24} color="#D9298B" /></Pressable>
-                    <Pressable style={styles.iconBotaoTop}><Ionicons name="notifications-outline" size={24} color="#555" /></Pressable>
-                    <Pressable style={styles.iconBotaoTop}><Ionicons name="cart-outline" size={24} color="#555" /></Pressable>
-                </View>
+                <Text style={styles.titulo}>Perfil</Text>
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
 
-                {/* BARRA DE PESQUISA */}
-                <View style={styles.searchContainer}>
-                    <Ionicons name="search-outline" size={20} color="#888" />
-                    <TextInput
-                        style={styles.searchInput}
-                        placeholder="Buscar doces, chocolates..."
-                        value={busca}
-                        onChangeText={setBusca}
-                    />
-                </View>
-
-                {/* BANNER PRINCIPAL */}
-                <View style={styles.bannerContainer}>
-                    <Image source={imgB} style={styles.bannerImage} />
-                </View>
-
-                {/* RECURSOS / INFO BADGES */}
-                <View style={styles.infoBadgesContainer}>
-                    <View style={[styles.badge, { backgroundColor: '#FADAE8' }]}>
-                        <Text style={[styles.badgeTitle, { color: '#D9298B' }]}>Entrega grátis</Text>
-                        <Text style={styles.badgeSub}>A partir de R$ 39</Text>
+                {/* PERFIL */}
+                <View style={styles.perfilContainer}>
+                    <View style={styles.perfilFoto}>
+                        <Ionicons name="person" size={36} color="#111" />
                     </View>
-                    <View style={[styles.badge, { backgroundColor: '#FCEFD2' }]}>
-                        <Text style={[styles.badgeTitle, { color: '#F2BE5C' }]}>Top qualidade</Text>
-                        <Text style={styles.badgeSub}>Garantida</Text>
-                    </View>
-                    <View style={[styles.badge, { backgroundColor: '#FADAE8' }]}>
-                        <Text style={[styles.badgeTitle, { color: '#D9298B' }]}>Promoções</Text>
-                        <Text style={styles.badgeSub}>Todo dia</Text>
+                    <View>
+                        <Text style={styles.perfilNome}>{usuario.nome}</Text>
+                        <Text style={styles.perfilEmail}>{usuario.email}</Text>
+                        <Text style={styles.perfilNivel}>{usuario.nivel}</Text>
                     </View>
                 </View>
 
-                {/* SEÇÃO CATEGORIAS */}
-                <Text style={styles.secaoTitulo}>Categorias HOME</Text>
-                <ScrollView
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                    contentContainerStyle={styles.categoriasScroll}
+                {/* RESUMO */}
+                <View style={styles.resumoContainer}>
+                    {resumo.map((item) => (
+                        <View key={item.id} style={styles.resumoItem}>
+                            <Text style={styles.resumoIcone}>{item.icone}</Text>
+                            <Text style={styles.resumoValor}>{item.valor}</Text>
+                            <Text style={styles.resumoRotulo}>{item.rotulo}</Text>
+                        </View>
+                    ))}
+                </View>
+
+                {/* SEÇÃO PEDIDOS RECENTES */}
+                <Text style={styles.secaoTitulo}>Pedidos Recentes</Text>
+                <View style={styles.pedidosLista}>
+                    {pedidosRecentes.map((pedido) => (
+                        <View key={pedido.id} style={styles.pedido}>
+                            <View style={styles.pedidoStatus}>
+                                <Ionicons name="checkmark" size={20} color="#fff" />
+                            </View>
+                            <Text style={styles.pedidoCodigo}>{pedido.codigo}</Text>
+                            <Text style={styles.pedidoValor}>{formatarPreco(pedido.valor)}</Text>
+                        </View>
+                    ))}
+                </View>
+
+                {/* BOTÃO SAIR */}
+                <Pressable
+                    onPress={sairDaConta}
+                    style={({ pressed }) => [
+                        styles.btnSair,
+                        { opacity: pressed ? 0.75 : 1 }
+                    ]}
                 >
-                    {categorias.map((cat) => {
-                        const isAtivo = cat.id === categoriaAtivaId;
-
-                        return (
-                            <Pressable
-                                key={cat.id}
-                                onPress={() => {
-                                    setCategoriaAtivaId(cat.id);
-
-                                    if (cat.id === 2) {
-                                        navigation.navigate("SessaoChocolates");
-                                    }
-                                    if (cat.id === 3) {
-                                        navigation.navigate("SessaoPirulitos");
-                                    }
-                                    if (cat.id === 4) {
-                                        navigation.navigate("SessaoGomas");
-                                    }
-                                     if (cat.id === 5) {
-                                        navigation.navigate("SessaoBalas");
-                                    }
-                                }}
-                                style={({ pressed }) => [
-                                    styles.categoriaCardContainer,
-                                    { opacity: pressed ? 0.75 : 1 }
-                                ]}
-                            >
-                                <View
-                                    style={[
-                                        styles.categoriaIconCard,
-                                        isAtivo && styles.categoriaAtiva
-                                    ]}
-                                >
-                                    <Text style={{ fontSize: 20 }}>
-                                        {cat.icone}
-                                    </Text>
-                                </View>
-
-                                <Text
-                                    style={[
-                                        styles.categoriaTexto,
-                                        isAtivo && styles.categoriaTextoAtivo
-                                    ]}
-                                >
-                                    {cat.nome}
-                                </Text>
-                            </Pressable>
-                        );
-                    })}
-                </ScrollView>
-
-                {/* SEÇÃO DESTAQUES */}
-                <View style={styles.margem}>
-                    <Text style={styles.secaoTitulo}>Destaques</Text>
-                    <View style={styles.produtosGrid}>
-                        {destaques.map((produto) => (
-                            <ProdutoCard key={produto.id} item={produto} />
-                        ))}
-                    </View>
-                </View>
-
-                {/* SEÇÃO TODOS OS PRODUTOS */}
-                <View style={styles.margem}>
-                    <Text style={styles.secaoTitulo}>Todos os produtos</Text>
-                    <View style={styles.produtosGrid}>
-                        {todosProdutos.map((produto) => (
-                            <ProdutoCard key={produto.id} item={produto} />
-                        ))}
-                    </View>
-                </View>
+                    <Text style={styles.btnSairTexto}>Sair da conta</Text>
+                </Pressable>
 
             </ScrollView>
         </View>
@@ -178,49 +102,28 @@ export default Perfil;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F7F4EB',
+        backgroundColor: '#F3EAD2',
         paddingTop: 40,
     },
     scrollContent: {
         paddingBottom: 100,
     },
     header: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
         paddingHorizontal: 15,
-        marginBottom: 10,
+        marginBottom: 15,
     },
-    localizacaoContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-    },
-    localizacaoTexto: {
-        marginLeft: 5,
-    },
-    entregarEm: {
-        fontSize: 10,
-        color: '#888',
-    },
-    endereco: {
-        fontSize: 12,
+    titulo: {
+        fontSize: 24,
         fontWeight: 'bold',
-        color: '#333',
+        color: '#111',
     },
-    headerBotoes: {
-        flexDirection: 'row',
-    },
-    iconBotaoTop: {
-        marginLeft: 12,
-    },
-    searchContainer: {
+    perfilContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#fff',
         marginHorizontal: 15,
-        borderRadius: 20,
-        paddingHorizontal: 15,
-        height: 45,
+        padding: 20,
+        borderRadius: 16,
+        backgroundColor: '#F6C4B8',
         marginBottom: 15,
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 1 },
@@ -228,43 +131,64 @@ const styles = StyleSheet.create({
         shadowRadius: 3,
         elevation: 2,
     },
-    searchInput: {
-        flex: 1,
-        height: '100%',
-        fontSize: 14,
+    perfilFoto: {
+        width: 72,
+        height: 72,
+        borderRadius: 36,
+        borderWidth: 2,
+        borderColor: '#fff',
+        backgroundColor: '#F28AA6',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginRight: 16,
     },
-    bannerContainer: {
-        marginHorizontal: 15,
-        borderRadius: 20,
-        overflow: 'hidden',
-        marginBottom: 15,
+    perfilNome: {
+        fontSize: 17,
+        fontWeight: 'bold',
+        color: '#111',
     },
-    bannerImage: {
-        width: '100%',
-        height: 170,
-        backgroundColor: '#ddd',
+    perfilEmail: {
+        fontSize: 13,
+        color: '#555',
+        marginBottom: 8,
     },
-    infoBadgesContainer: {
+    perfilNivel: {
+        fontSize: 13,
+        fontWeight: '500',
+        color: '#111',
+    },
+    resumoContainer: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         paddingHorizontal: 15,
         marginBottom: 20,
     },
-    badge: {
+    resumoItem: {
         flex: 1,
         marginHorizontal: 4,
-        borderRadius: 12,
-        padding: 8,
+        backgroundColor: '#fff',
+        borderRadius: 16,
+        paddingVertical: 16,
+        paddingHorizontal: 8,
         alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+        elevation: 2,
     },
-    badgeTitle: {
-        fontSize: 11,
+    resumoIcone: {
+        fontSize: 26,
+    },
+    resumoValor: {
+        fontSize: 17,
         fontWeight: 'bold',
+        color: '#D9298B',
+        marginTop: 4,
     },
-    badgeSub: {
-        fontSize: 9,
-        color: '#666',
-        marginTop: 2,
+    resumoRotulo: {
+        fontSize: 12,
+        color: '#555',
     },
     secaoTitulo: {
         fontSize: 16,
@@ -273,59 +197,54 @@ const styles = StyleSheet.create({
         marginLeft: 15,
         marginBottom: 10,
     },
-    tituloLinha: {
+    pedidosLista: {
+        paddingHorizontal: 15,
+    },
+    pedido: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
         alignItems: 'center',
-        paddingRight: 15,
-        marginTop: 10,
-    },
-    verTodos: {
-        color: '#D9298B',
-    },
-    categoriasScroll: {
-        paddingLeft: 15,
-        paddingRight: 15,
-        marginBottom: 20,
-        flexDirection: 'row',
-    },
-    categoriaCardContainer: {
-        alignItems: 'center',
-        marginRight: 20,
-    },
-    categoriaIconCard: {
-        width: 60,
-        height: 60,
-        borderRadius: 16,
         backgroundColor: '#fff',
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginBottom: 6,
-        elevation: 2,
+        borderRadius: 16,
+        paddingVertical: 14,
+        paddingHorizontal: 16,
+        marginBottom: 12,
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.1,
-        shadowRadius: 2,
+        shadowRadius: 3,
+        elevation: 2,
     },
-    categoriaAtiva: {
-        backgroundColor: '#D9298B',
+    pedidoStatus: {
+        width: 32,
+        height: 32,
+        borderRadius: 8,
+        backgroundColor: '#22C55E',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginRight: 12,
     },
-    categoriaTexto: {
-        fontSize: 12,
-        color: '#777',
+    pedidoCodigo: {
+        flex: 1,
+        fontSize: 13,
         fontWeight: '600',
+        color: '#333',
     },
-    categoriaTextoAtivo: {
-        color: '#D9298B',
+    pedidoValor: {
         fontWeight: 'bold',
+        color: '#D9298B',
     },
-    margem: {
-        marginBottom: 10,
+    btnSair: {
+        marginHorizontal: 15,
+        marginTop: 12,
+        padding: 14,
+        borderWidth: 2,
+        borderColor: '#D9298B',
+        borderRadius: 16,
+        alignItems: 'center',
     },
-    produtosGrid: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'space-between',
-        paddingHorizontal: 15,
+    btnSairTexto: {
+        color: '#D9298B',
+        fontWeight: '600',
+        fontSize: 14,
     },
 });
